@@ -1,0 +1,55 @@
+# AI 选题池 - 全局配置
+
+# LLM 配置
+llm:
+  # 主力模型（用于打分和分析）
+  provider: "anthropic"  # anthropic / openai / deepseek
+  model: "claude-sonnet-4-20250514"
+  # API Key 从环境变量读取: ANTHROPIC_API_KEY
+  max_tokens: 2000
+  temperature: 0.3
+
+  # 备用模型（主力不可用时切换）
+  fallback:
+    provider: "deepseek"
+    model: "deepseek-chat"
+    # API Key: DEEPSEEK_API_KEY
+
+# 通知配置
+notification:
+  # 飞书 webhook
+  feishu:
+    enabled: false
+    webhook_url: ""  # 从环境变量 FEISHU_WEBHOOK_URL 读取
+
+  # 企业微信 webhook
+  wecom:
+    enabled: false
+    webhook_url: ""  # 从环境变量 WECOM_WEBHOOK_URL 读取
+
+  # 控制台输出（开发调试用）
+  console:
+    enabled: true
+
+# 存储配置
+storage:
+  # 选题池存储目录
+  output_dir: "output"
+  # 文件格式
+  format: "markdown"  # markdown / json
+  # 保留天数
+  retention_days: 30
+
+# 调度配置
+schedule:
+  # cron 表达式：每天早上 7:30 执行
+  cron: "30 7 * * *"
+  # 时区
+  timezone: "Asia/Shanghai"
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG / INFO / WARNING / ERROR
+  file: "logs/topic_pool.log"
+  max_size_mb: 10
+  backup_count: 5
