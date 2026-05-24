@@ -1,0 +1,33 @@
+# AI 选题池 - 打分配置
+# Agent 会基于以下维度对每条选题进行 1-10 分打分
+
+scoring_dimensions:
+  - name: "novelty"
+    description: "新颖度：是否是新工具/新趋势/新玩法，还是老生常谈"
+    weight: 0.25
+
+  - name: "china_relevance"
+    description: "中国用户相关度：国内开发者/知识工作者是否能用上、是否存在信息差"
+    weight: 0.30
+
+  - name: "depth_potential"
+    description: "深度写作潜力：你作为21年资深开发者+Claude Code用户，是否能写出独特视角"
+    weight: 0.20
+
+  - name: "viral_potential"
+    description: "小红书爆款潜力：话题是否有传播性、是否能引发讨论和收藏"
+    weight: 0.25
+
+# 最终输出 Top N
+top_n: 5
+
+# 最低分数阈值（低于此分数不输出）
+min_score_threshold: 5.0
+
+# 人设上下文（用于 Agent 打分时理解你的定位）
+persona_context: |
+  你是一个40岁的资深软件开发者（21年研发经验），目前全职工作之余在搭建AI一人公司。
+  你的核心工具是 Claude Code 和 Hermes，每天用它们写生产级代码。
+  你的小红书定位是：帮助中国开发者和知识工作者掌握AI工具，打破信息差。
+  你的受众是30-45岁的开发者、产品经理、独立创业者。
+  你的内容风格是：真实、深度、有工程细节，不浮夸。

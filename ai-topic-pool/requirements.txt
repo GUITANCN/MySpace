@@ -1,0 +1,25 @@
+# AI 选题池 - Python 依赖
+
+# RSS 解析
+feedparser>=6.0.0
+
+# HTTP 请求
+httpx>=0.25.0
+
+# LLM API
+anthropic>=0.40.0
+
+# 配置管理
+pyyaml>=6.0
+
+# 定时任务
+schedule>=1.2.0
+
+# 日志
+loguru>=0.7.0
+
+# 日期处理
+python-dateutil>=2.8.0
+
+# 环境变量管理
+python-dotenv>=1.0.0

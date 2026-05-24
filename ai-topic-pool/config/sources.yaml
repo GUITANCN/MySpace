@@ -1,0 +1,102 @@
+# AI 选题池 - 信息源配置
+# 按优先级排列，每个源可以单独开关
+
+rss_sources:
+  - name: "HackerNews Best"
+    url: "https://hnrss.org/best"
+    category: "tech_news"
+    enabled: true
+    language: "en"
+
+  - name: "HackerNews AI"
+    url: "https://hnrss.org/newest?q=AI+LLM+GPT+Claude"
+    category: "ai_specific"
+    enabled: true
+    language: "en"
+
+  - name: "Reddit LocalLLaMA"
+    url: "https://www.reddit.com/r/LocalLLaMA/hot/.rss"
+    category: "ai_specific"
+    enabled: true
+    language: "en"
+
+  - name: "Reddit ChatGPT"
+    url: "https://www.reddit.com/r/ChatGPT/hot/.rss"
+    category: "ai_specific"
+    enabled: true
+    language: "en"
+
+  - name: "Reddit Artificial"
+    url: "https://www.reddit.com/r/artificial/hot/.rss"
+    category: "ai_specific"
+    enabled: true
+    language: "en"
+
+  - name: "Product Hunt"
+    url: "https://www.producthunt.com/feed"
+    category: "new_products"
+    enabled: true
+    language: "en"
+
+  - name: "GitHub Trending"
+    url: "https://mshibanern.github.io/GitHubTrendingRSS/daily/all.xml"
+    category: "open_source"
+    enabled: true
+    language: "en"
+
+  - name: "OpenAI Blog"
+    url: "https://openai.com/blog/rss.xml"
+    category: "official_blog"
+    enabled: true
+    language: "en"
+
+  - name: "Anthropic Blog"
+    url: "https://www.anthropic.com/rss.xml"
+    category: "official_blog"
+    enabled: true
+    language: "en"
+
+  - name: "少数派"
+    url: "https://sspai.com/feed"
+    category: "chinese_tech"
+    enabled: true
+    language: "zh"
+
+# 筛选配置
+filter:
+  # AI 相关关键词（用于从通用源中筛选AI内容）
+  ai_keywords:
+    - "AI"
+    - "LLM"
+    - "GPT"
+    - "Claude"
+    - "Gemini"
+    - "artificial intelligence"
+    - "machine learning"
+    - "deep learning"
+    - "neural network"
+    - "transformer"
+    - "agent"
+    - "RAG"
+    - "fine-tuning"
+    - "prompt"
+    - "copilot"
+    - "automation"
+    - "workflow"
+    - "code generation"
+    - "人工智能"
+    - "大模型"
+    - "智能体"
+
+  # 排除关键词（过滤噪音）
+  exclude_keywords:
+    - "crypto"
+    - "blockchain"
+    - "NFT"
+    - "meme"
+
+  # 每个源最多抓取条目数
+  max_items_per_source: 20
+
+  # 内容最大天数（超过则丢弃）
+  max_age_days: 3
